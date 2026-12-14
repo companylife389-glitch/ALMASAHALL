@@ -36,7 +36,7 @@ gsap.from(".hero-copy>*",{y:40,opacity:0,duration:1.1,stagger:.18,ease:"power3.o
 /* الحجز عبر واتساب */
 function enc(v){return encodeURIComponent(v)}
 /* المعرض */
-var items=[["القاعة", "القاعة الرئيسية", "assets/gallery-1.jpg"], ["المدخل", "المدخل الرئيسي", "assets/gallery-2.jpg"], ["الإضاءة", "سقف الإضاءة الذهبية", "assets/gallery-3.jpg"], ["الإضاءة", "ثريات الكريستال", "assets/gallery-4.jpg"], ["المدخل", "لافتة الماسة والورد", "assets/gallery-5.jpg"], ["الحفلات", "ليلة حفل", "assets/gallery-6.jpg"], ["الحفلات", "زفة وحضور", "assets/gallery-7.jpg"], ["القاعة", "جدار الشاشة", "assets/gallery-8.jpg"]];
+var items=[["القاعة", "القاعة الرئيسية", "gallery-1.jpg"], ["المدخل", "المدخل الرئيسي", "gallery-2.jpg"], ["الإضاءة", "سقف الإضاءة الذهبية", "gallery-3.jpg"], ["الإضاءة", "ثريات الكريستال", "gallery-4.jpg"], ["المدخل", "لافتة الماسة والورد", "gallery-5.jpg"], ["الحفلات", "ليلة حفل", "gallery-6.jpg"], ["الحفلات", "زفة وحضور", "gallery-7.jpg"], ["القاعة", "جدار الشاشة", "gallery-8.jpg"]];
 var cats=["الكل","القاعة","المدخل","الإضاءة","الحفلات"];
 var chips=document.getElementById("chips"),grid=document.getElementById("grid");
 items.forEach(function(it){var d=document.createElement("div");d.className="tile";d.dataset.c=it[0];d.style.backgroundImage="url("+it[2]+")";var sp=document.createElement("span");sp.textContent=it[1];d.appendChild(sp);grid.appendChild(d)});
