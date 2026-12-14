@@ -1,11 +1,11 @@
 /* قاعة الماسة: بيانات المعرض الافتراضية وعارض الصور */
 window.GAL=[
-["الكوشة","كوشة الماسة بالورد والفوانيس","assets/gallery-1.jpg"],
-["القاعة","ممشى العروسين بالسجاد الأحمر","assets/gallery-2.jpg"],
-["التنسيق","تنسيق الطاولات بالورد والكريستال","assets/gallery-3.jpg"],
-["التجهيزات","غرفة العروسين","assets/gallery-4.jpg"],
-["الحفلات","ليلة حفل","assets/gallery-5.jpg"],
-["الإضاءة","إضاءة الحفلات","assets/gallery-6.jpg"]];
+["الكوشة","كوشة الماسة بالورد والفوانيس","gallery-1.jpg"],
+["القاعة","ممشى العروسين بالسجاد الأحمر","gallery-2.jpg"],
+["التنسيق","تنسيق الطاولات بالورد والكريستال","gallery-3.jpg"],
+["التجهيزات","غرفة العروسين","gallery-4.jpg"],
+["الحفلات","ليلة حفل","gallery-5.jpg"],
+["الإضاءة","إضاءة الحفلات","gallery-6.jpg"]];
 (function(){
 var lb=document.createElement("div");lb.id="lb";lb.hidden=true;
 lb.innerHTML='<button type="button" aria-label="إغلاق">×</button><img alt=""><p></p>';document.body.appendChild(lb);

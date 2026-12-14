@@ -17,7 +17,7 @@ function shrink(f,mx,png,cb){var r=new FileReader();r.onload=function(){var im=n
 var io=null;if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.1});
 function watch(e,i){if(!io)return;e.classList.add("rz");e.style.setProperty("--i",i||0);io.observe(e)}
 /* ===== المحتوى القابل للتعديل ===== */
-var ED=[],L0=document.querySelector(".hlogo").src,H0="assets/hero-bg.jpg";
+var ED=[],L0=document.querySelector(".hlogo").src,H0="hero-bg.jpg";
 [].forEach.call(document.querySelectorAll('nav a,.hero h1,.hero-copy p,.hero-copy .btn,section h2,.lead,.hall h3,.hall p,.hall b,.pkg h3,.pkg li,.tag,.bside h3,.bside li,.mapinfo h3,.mapinfo p,.cbtn:not([href^="tel:"]) span,.sched h3,.sched>p,footer'),function(e){if(!e.children.length&&e.textContent.trim()){e.dataset.d=e.textContent;ED.push(e)}});
 var D=window.GAL.map(function(x){return{c:x[0],t:x[1],u:x[2]}});
 var G=D.map(function(x,i){return{c:x.c,t:x.t,u:"@"+i}});

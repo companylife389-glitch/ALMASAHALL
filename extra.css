@@ -79,7 +79,7 @@ nav a{position:relative;padding-bottom:4px}nav a::after{content:"";position:abso
 :root{--rose:#D98BA0;--rose-soft:#F3D9DE}
 ::selection{background:var(--gold);color:var(--deep)}
 .hero{min-height:100vh;min-height:100svh}
-.hero::before{background:linear-gradient(rgba(11,16,29,.86),rgba(19,27,46,.6) 45%,rgba(11,16,29,.97)),var(--hero,url(../assets/hero-bg.jpg)) center/cover no-repeat}
+.hero::before{background:linear-gradient(rgba(11,16,29,.86),rgba(19,27,46,.6) 45%,rgba(11,16,29,.97)),var(--hero,url(hero-bg.jpg)) center/cover no-repeat}
 .hero-logo{width:min(220px,52vw);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.55))}
 .hlogo{height:58px;width:auto}
 .hero-copy>*{animation:up 1s cubic-bezier(.2,.8,.2,1) both}.hero-copy>:nth-child(2){animation-delay:.1s}.hero-copy>:nth-child(3){animation-delay:.2s}.hero-copy>:nth-child(n+4){animation-delay:.3s}
