@@ -4,8 +4,6 @@ document.querySelectorAll(".bl").forEach(function(i){i.src=document.querySelecto
 var W=1080,H=1350,GOLD="#D9B26B",FONTS=["IBM Plex Sans Arabic","El Messiri","Amiri","Cairo","Readex Pro","Aref Ruqaa"];
 var hero=document.querySelector(".hero");
 for(var i=0;i<16;i++){var sp=document.createElement("i");sp.className="spk";sp.style.cssText="left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;animation-delay:"+Math.random()*4+"s";hero.appendChild(sp)}
-var EX=["ألعاب نارية","زفة بالمزمار والطبول","دي جي وفرقة موسيقية","تصوير فيديو","تصوير بالدرون","مصور فوتوغرافي","دخان وثلج جاف","إضاءة ليزر","تنسيق ورد إضافي","كيك وحلويات","سيارة الزفاف","شاشات LED"];
-EX.forEach(function(x){var l=document.createElement("label"),c=document.createElement("input"),t=document.createElement("span");c.type="checkbox";c.value=x;t.textContent=x;l.append(c,t);$("ex").appendChild(l)});
 var started=false;
 function lz(src){return new Promise(function(ok,no){var t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t)})}
 function boot(){if(started)return;started=true;
@@ -27,7 +25,7 @@ if(!p){bgc("#FFFFFF");lock=false;snap();return}
 bgc(p.bg);var fr={fill:"rgba(0,0,0,0)",stroke:p.fr,originX:"left",originY:"top"};
 cv.add(new fabric.Rect(Object.assign({left:60,top:60,width:960,height:1230,strokeWidth:3},fr)),new fabric.Rect(Object.assign({left:86,top:86,width:908,height:1178,strokeWidth:1},fr)));
 if(p.gems)for(var i=0;i<9;i++)cv.add(Gm({left:120+Math.random()*840,top:140+Math.random()*1070,scaleX:.35,scaleY:.35,opacity:.25}));
-[["◆",170,46,p.main,"Amiri"],["بسم الله الرحمن الرحيم",260,36,p.sub,"Amiri"],["تتشرف أسرتا",420,40,p.sub,"Amiri"],["أحمد & سارة",560,120,p.main,p.nf],["بدعوتكم لحضور حفل زفافهما",720,44,p.sub,"Amiri"],["الجمعة ٢٠ يونيو ٢٠٢٧",860,58,p.main,p.font],["الساعة السابعة مساء",960,38,p.sub,"Amiri"],["قاعة الماسة",1090,78,p.main,p.font],["ونتشرف بحضوركم",1190,36,p.sub,"Amiri"]].forEach(function(r){cv.add(T(r[0],{top:r[1],fontSize:r[2],fill:r[3],fontFamily:r[4],fontWeight:r[2]>100?"700":"400"}))});
+[["◆",170,46,p.main,"Amiri"],["بسم الله الرحمن الرحيم",260,36,p.sub,"Amiri"],["تتشرف أسرتا",420,40,p.sub,"Amiri"],["أحمد & سارة",560,120,p.main,p.nf],["بدعوتكم لحضور حفل زفافهما",720,44,p.sub,"Amiri"],["الجمعة ٢٠ يونيو ٢٠٢٧",860,58,p.main,p.font],["الساعة السابعة مساء",960,38,p.sub,"Amiri"],["قاعة الماسية",1090,78,p.main,p.font],["ونتشرف بحضوركم",1190,36,p.sub,"Amiri"]].forEach(function(r){cv.add(T(r[0],{top:r[1],fontSize:r[2],fill:r[3],fontFamily:r[4],fontWeight:r[2]>100?"700":"400"}))});
 lock=false;cv.requestRenderAll();snap()}
 var TP=[["ذهبي ملكي",{bg:"#131B2E",main:"#D9B26B",sub:"#FFFFFF",fr:"#D9B26B",font:"El Messiri",nf:"Aref Ruqaa"}],["عاجي أنيق",{bg:"#FBF6F2",main:"#B98A3E",sub:"#2C2F36",fr:"#D9B26B",font:"Amiri",nf:"Amiri"}],["ليلي ماسي",{bg:"#0B101D",main:"#F0D9A8",sub:"#FFFFFF",fr:"#D9B26B",font:"El Messiri",nf:"Aref Ruqaa",gems:1}],["وردي رومانسي",{bg:"#F7E8E4",main:"#8B1A2B",sub:"#2C2F36",fr:"#C9748A",font:"Amiri",nf:"Aref Ruqaa"}],["زمردي ملكي",{bg:"#0F3D3E",main:"#F0D9A8",sub:"#FFFFFF",fr:"#D9B26B",font:"El Messiri",nf:"Aref Ruqaa",gems:1}],["فارغ",null]];
 TP.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t[0];b.onclick=function(){mk(t[1])};$("tpl").appendChild(b)});
@@ -80,7 +78,7 @@ function sync(){var o=A();if(!o)return;var h=/^#[0-9a-f]{6}$/i;if(h.test(o.fill)
 cv.on("selection:created",sync);cv.on("selection:updated",sync);cv.on("object:modified",snap);cv.on("text:editing:exited",snap);
 function raw(u){var b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 async function exp(kind){cv.discardActiveObject();cv.requestRenderAll();
-var url=cv.toDataURL({format:"png",multiplier:2}),name="almasa-card."+kind,blob;
+var url=cv.toDataURL({format:"png",multiplier:2}),name="almasia-card."+kind,blob;
 if(kind==="pdf"){var d=new window.jspdf.jsPDF({unit:"px",format:[W,H],orientation:"portrait"});d.addImage(url,"PNG",0,0,W,H);blob=d.output("blob")}
 else blob=new Blob([raw(url)],{type:"image/png"});
 var o=$("out");o.hidden=false;o.querySelector("img").src=url;var a=o.querySelector("a");a.href=URL.createObjectURL(blob);a.download=name}

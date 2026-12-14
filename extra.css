@@ -1,5 +1,4 @@
-/* ===== قاعة الماسة: إضافات الواجهة واللوحة ===== */
-#pg{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:linear-gradient(90deg,#B98A3E,#F0D9A8,#D9B26B);transform-origin:right;transform:scaleX(0)}
+/* ===== قاعة الماسية: إضافات الواجهة واللوحة ===== */
 header{transition:background .4s,backdrop-filter .4s}header.sc{background:rgba(11,16,29,.92);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(217,178,107,.3)}
 header .wrap{gap:14px}header nav{margin-inline-end:auto}
 nav a{position:relative;padding-bottom:4px}nav a::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s}nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
@@ -19,7 +18,7 @@ nav a{position:relative;padding-bottom:4px}nav a::after{content:"";position:abso
 /* التقويم */
 .sched{margin-top:46px}.sched h3{color:var(--champ);font-size:30px;margin-bottom:6px}.sched>p{margin:0 0 14px;color:#aab0bd}
 .legend{display:flex;flex-wrap:wrap;gap:18px;margin:0 0 18px;font-size:15px;color:#d9dce3}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;margin-inline-end:8px;vertical-align:-3px}
-.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.cal{max-width:620px;margin-inline:auto}
 .mo{background:rgba(11,16,29,.75);border:1px solid rgba(217,178,107,.28);border-radius:10px;padding:14px;transition:transform .4s,border-color .4s,box-shadow .4s}.mo:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.4)}
 .mo h4{margin:0 0 10px;text-align:center;color:var(--gold);font:700 20px "El Messiri",serif}
 .mg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wd{text-align:center;font-size:12px;color:var(--champ);padding:2px 0}
@@ -124,3 +123,38 @@ section h2::after{-webkit-text-fill-color:var(--gold)}
 .savebar{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:14px;justify-content:space-between;margin:20px -24px -24px;padding:14px 24px;background:rgba(11,16,29,.96);backdrop-filter:blur(8px);border-top:1px solid rgba(217,178,107,.3)}
 .savebar span{color:var(--champ);font-size:15px}
 @media(max-width:860px){.dside{width:auto}.savebar{margin:20px -14px -14px;padding:12px 14px}}
+
+/* ===== v3: التقويم الشهري، الأقسام، لوحة التحكم الموسعة ===== */
+:root{--gold2:#B98A3E}
+main{display:flex;flex-direction:column}
+.off{display:none!important}
+@media(min-width:701px){header nav{display:flex;align-items:center}}
+.btn{background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.fcard,.mapcard,.abi{background:linear-gradient(135deg,var(--champ),var(--gold2) 45%,var(--gold))}
+.cnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:14px}
+.cnav select{width:auto;min-width:110px;background:var(--deep);color:var(--white);border:1px solid rgba(217,178,107,.45);border-radius:8px;padding:8px 12px}
+.cb{border:1px solid rgba(217,178,107,.5);background:transparent;color:var(--champ);border-radius:8px;min-width:42px;height:40px;padding:0 12px;font:700 18px Cairo,sans-serif;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.cb.tdy{font-size:14px}
+.cb:hover:not([disabled]),.cb:focus-visible{background:var(--gold);color:var(--deep);transform:translateY(-2px)}
+.cb[disabled]{opacity:.3;cursor:default}
+.cal .mo{animation:pop .35s;padding:18px}.cal .dy{font-size:15px}.cal .wd{font-size:14px;padding:6px 0}.cal .mg{gap:6px}
+.mcount{margin:14px 0 0;text-align:center;color:#aab0bd;font-size:15px}
+.soc{display:contents}
+.dback{position:fixed;z-index:85;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;border:0;border-radius:999px;padding:12px 22px;background:var(--gold);color:var(--deep);font:700 15px Cairo,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.dback[hidden]{display:none}
+.dc.warn{border-color:#c0294a;background:linear-gradient(160deg,#3a1420,#1a0f1c)}.dc.warn h4{color:#ffb3c0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}.tools .dq{flex:1;min-width:180px}
+.dsh .chip{color:var(--white);padding:6px 16px;font-size:14px}.dsh .chip[aria-pressed=true]{color:var(--deep)}.dsh .chip:hover{color:var(--deep)}
+.dsh .row{margin-bottom:12px}
+.wl{font-size:13px;color:#7fe0b0}
+.dsh table a{color:var(--champ)}
+.le{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(217,178,107,.14)}
+.le .lf{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-items:center}
+.le .la{display:flex;gap:4px;flex:none;align-items:center}
+.le textarea{min-height:46px;resize:vertical}
+.tg{display:flex;grid-template-columns:none;align-items:center;gap:8px;cursor:pointer}.tg input{width:auto}
+.sm[disabled]{opacity:.35;pointer-events:none}
+.dsh .empty{color:#aab0bd}
+.dsh input[type=color]{width:100%;height:42px}
+.gi .la{display:flex;gap:4px}
+@media(max-width:760px){.le{flex-direction:column}.cnav select{min-width:90px}}
